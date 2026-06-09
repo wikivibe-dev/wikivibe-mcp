@@ -1,6 +1,7 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
-  "name": "ru.wikivibe",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.AlexMi64/wikivibe-mcp",
+  "title": "Wikivibe MCP",
   "description": "Read-only MCP server for public Wikivibe articles: AI coding, vibe coding, agents, MCP, tools, SEO/GEO, Telegram bots and deployment.",
   "status": "active",
   "version": "0.1.0",
