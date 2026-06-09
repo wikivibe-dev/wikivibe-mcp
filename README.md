@@ -1,0 +1,64 @@
+# Wikivibe MCP
+
+Wikivibe MCP is a public read-only Model Context Protocol server for Wikivibe, a Russian/English knowledge base about AI coding, vibe coding, AI agents, MCP, developer tools, SEO/GEO, Telegram bots, integrations, databases and deployment workflows.
+
+The server gives AI assistants and agentic IDEs structured access to public Wikivibe articles. It does not expose private data, drafts, user profiles, comments, analytics, CMS records, credentials or write operations. The endpoint only returns canonical, indexable public materials that are already available on the website.
+
+## Remote MCP endpoint
+
+- Website: https://wikivibe.ru
+- MCP endpoint: https://wikivibe.ru/mcp/
+- Server metadata: https://wikivibe.ru/server.json
+- Well-known discovery: https://wikivibe.ru/.well-known/mcp.json
+- Transport: Streamable HTTP
+- Access: public read-only
+
+## Tools
+
+The hosted server exposes four tools:
+
+- `search_articles` - search public canonical Wikivibe articles by query.
+- `get_article` - read one public article by URL, path, section and slug.
+- `list_latest_articles` - list the newest public canonical articles.
+- `list_sections` - list public sections that contain indexable articles.
+
+## Example client config
+
+For clients that support remote Streamable HTTP MCP servers, use:
+
+```json
+{
+  "mcpServers": {
+    "wikivibe": {
+      "url": "https://wikivibe.ru/mcp/"
+    }
+  }
+}
+```
+
+For clients that need a local proxy, use `mcp-remote`:
+
+```json
+{
+  "mcpServers": {
+    "wikivibe": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://wikivibe.ru/mcp/"]
+    }
+  }
+}
+```
+
+## Example prompts
+
+- Search Wikivibe MCP for articles about MCP in AI development and summarize the best source.
+- Open the Wikivibe article about connecting a website to AI agents and explain the practical value.
+- List latest Wikivibe articles about AI coding tools, agents and deployment.
+
+## Safety model
+
+Wikivibe MCP is intentionally read-only. It cannot edit content, publish articles, access CMS data, read private user data, run commands, call external APIs on behalf of a user, or mutate any server state. It is a discovery and reading interface for public knowledge base content.
+
+## Contact
+
+For listing, verification or integration questions: vbfbk2010@gmail.com
