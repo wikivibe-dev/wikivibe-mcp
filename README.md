@@ -1,8 +1,8 @@
 # Wikivibe MCP
 
-Wikivibe MCP is a public read-only Model Context Protocol server for Wikivibe, a Russian/English knowledge base about AI coding, vibe coding, AI agents, MCP, developer tools, SEO/GEO, Telegram bots, integrations, databases and deployment workflows.
+Wikivibe MCP is a public read-only Model Context Protocol server for Wikivibe, a Russian/English knowledge base about AI coding, vibe coding, AI agents, MCP, developer tools, SEO/GEO, Telegram bots, integrations, databases and deployment workflows. It also exposes the public VibeDesign catalog of ready-made templates, layouts, components, dashboards, animations and source links.
 
-The server gives AI assistants and agentic IDEs structured access to public Wikivibe articles. It does not expose private data, drafts, user profiles, comments, analytics, CMS records, credentials or write operations. The endpoint only returns canonical, indexable public materials that are already available on the website.
+The server gives AI assistants and agentic IDEs structured access to public Wikivibe articles and approved design templates. It does not expose private data, drafts, user profiles, comments, analytics, CMS records, credentials or write operations. The endpoint only returns canonical, indexable public materials that are already available on the website.
 
 ## Remote MCP endpoint
 
@@ -15,12 +15,14 @@ The server gives AI assistants and agentic IDEs structured access to public Wiki
 
 ## Tools
 
-The hosted server exposes four tools:
+The hosted server exposes six tools:
 
 - `search_articles` - search public canonical Wikivibe articles by query.
 - `get_article` - read one public article by URL, path, section and slug.
 - `list_latest_articles` - list the newest public canonical articles.
 - `list_sections` - list public sections that contain indexable articles.
+- `search_design_templates` - search public VibeDesign ready-made templates, layouts, components, dashboards, animations and source links.
+- `get_design_template` - read one public VibeDesign template by slug, URL or localized path.
 
 ## Example client config
 
@@ -54,10 +56,12 @@ For clients that need a local proxy, use `mcp-remote`:
 - Search Wikivibe MCP for articles about MCP in AI development and summarize the best source.
 - Open the Wikivibe article about connecting a website to AI agents and explain the practical value.
 - List latest Wikivibe articles about AI coding tools, agents and deployment.
+- Find Russian VibeDesign dashboard templates with GitHub source links and return the best options.
+- Open a VibeDesign template page and explain what source, demo and preview assets are available.
 
 ## Safety model
 
-Wikivibe MCP is intentionally read-only. It cannot edit content, publish articles, access CMS data, read private user data, run commands, call external APIs on behalf of a user, or mutate any server state. It is a discovery and reading interface for public knowledge base content.
+Wikivibe MCP is intentionally read-only. It cannot edit content, publish articles, access CMS data, read private user data, run commands, call external APIs on behalf of a user, or mutate any server state. It is a discovery and reading interface for public knowledge base content and public design-template metadata.
 
 ## Contact
 
