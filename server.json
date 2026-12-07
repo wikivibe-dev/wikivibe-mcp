@@ -7,7 +7,7 @@
   "version": "0.1.0",
   "websiteUrl": "https://wikivibe.ru",
   "repository": {
-    "url": "https://github.com/AlexMi64/wikivibe-mcp",
+    "url": "https://github.com/wikivibe-dev/wikivibe-mcp",
     "source": "github"
   },
   "remotes": [
