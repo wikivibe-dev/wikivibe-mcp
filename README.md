@@ -80,3 +80,9 @@ while the existing entry uses the personal namespace.
 ## Contact
 
 For listing, verification or integration questions: vbfbk2010@gmail.com
+
+## Разработка и контракты WikiVibe
+
+[Правила для разработчиков и ИИ](AGENTS.md) · [Контракт проекта](specs/README.md) · [Общий порядок работы WikiVibe](https://github.com/wikivibe-dev/.github/blob/main/CONTRIBUTING.md)
+
+Проверяйте валидность server.json и согласованность примеров с описанием. Для правок метаданных токен сервера не нужен.
