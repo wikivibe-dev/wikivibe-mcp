@@ -63,6 +63,20 @@ For clients that need a local proxy, use `mcp-remote`:
 
 Wikivibe MCP is intentionally read-only. It cannot edit content, publish articles, access CMS data, read private user data, run commands, call external APIs on behalf of a user, or mutate any server state. It is a discovery and reading interface for public knowledge base content and public design-template metadata.
 
+## Publishing registry metadata
+
+The existing MCP Registry entry uses `io.github.AlexMi64/wikivibe-mcp`.
+To publish a new version of that entry, update the version in `server.json`
+and authenticate as `AlexMi64` from the directory containing the manifest.
+
+```sh
+mcp-publisher login github
+mcp-publisher publish
+```
+
+GitHub Actions OIDC in this organization grants the organization namespace,
+while the existing entry uses the personal namespace.
+
 ## Contact
 
 For listing, verification or integration questions: vbfbk2010@gmail.com
