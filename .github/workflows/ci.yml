@@ -1,0 +1,28 @@
+name: Проверки проекта
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  manifest:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Проверить манифест MCP
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          from urllib.parse import urlparse
+          manifest = json.loads(Path("server.json").read_text())
+          assert manifest["name"] and manifest["version"] and manifest["remotes"]
+          for remote in manifest["remotes"]:
+              url = urlparse(remote["url"])
+              assert remote["type"] == "streamable-http" and url.scheme == "https" and url.hostname
+          PYTHON
