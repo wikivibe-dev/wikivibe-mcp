@@ -1,8 +1,10 @@
 name: Проверки проекта
 on:
+  workflow_dispatch:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'server.json'
+      - '.github/workflows/ci.yml'
 permissions:
   contents: read
 concurrency:
