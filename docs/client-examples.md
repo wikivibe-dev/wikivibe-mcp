@@ -1,6 +1,6 @@
 # Reading the public WikiVibe MCP catalog
 
-The [registry manifest](../server.json) points to `.ru` and the [README](../README.md) lists six tools. The examples below target **https://wikivibe.dev/mcp/**, where `tools/list` returned 13. This documentation difference does not establish endpoint parity. Discover tools on the actual connection before calling them.
+The examples below target **https://wikivibe.dev/mcp/**, where `tools/list` returned the [13 tools listed in the README](../README.md#tools). The [registry manifest](../server.json) points to **https://wikivibe.ru/mcp/**. If you start from a [README client configuration](../README.md#example-client-config), change the endpoint to `.dev` to replay these calls. Do not assume the two endpoints expose the same tools.
 
 After initialization in a Streamable HTTP MCP client, send `tools/list` with `{}`. For each example below use the first value as `name` and the JSON object as `arguments` in `tools/call`, e.g.:
 
