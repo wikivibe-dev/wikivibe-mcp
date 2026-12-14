@@ -47,7 +47,9 @@ def get_article(endpoint, url, limit):
 
 
 def original(article, host):
-    url = article["canonicalUrl"]
+    url = article.get("canonicalUrl")
+    if not url:
+        raise ValueError("В ответе MCP нет canonicalUrl для чтения оригинала")
     if not url.startswith(f"https://{host}/"):
         raise ValueError("Неожиданный адрес оригинала")
     with http.open(url, timeout=15) as response:
@@ -82,7 +84,14 @@ def main():
     if article["truncated"]:
         try:
             # Повтор возвращает начало заново, а не следующую страницу.
-            article = get_article(endpoint, url, 20000)
+            retry = get_article(endpoint, url, 20000)
+            if not article.get("updated") or not retry.get("updated"):
+                raise ValueError("Без updated нельзя подтвердить редакцию статьи")
+            if retry["updated"] != article["updated"]:
+                raise ValueError("Между запросами изменилась редакция статьи (updated)")
+            if retry.get("canonicalUrl") != article.get("canonicalUrl"):
+                raise ValueError("Между запросами изменился или пропал canonicalUrl статьи")
+            article = retry
             body = article["body"]
             if article["truncated"]:
                 body = original(article, parsed.netloc)
@@ -91,7 +100,7 @@ def main():
         except (OSError, HTTPException, ValueError, KeyError) as error:
             partial = True
             boundary = f"Доступен только фрагмент MCP. Об остальной статье судить нельзя. Проверьте оригинал: {error}"
-    print(json.dumps({"source": source, "canonicalUrl": article["canonicalUrl"], "updated": article["updated"],
+    print(json.dumps({"source": source, "canonicalUrl": article.get("canonicalUrl"), "updated": article.get("updated"),
                       "mcpTruncated": article["truncated"], "partial": partial, "boundary": boundary,
                       "body": body}, ensure_ascii=False))
     return 2 if partial else 0
