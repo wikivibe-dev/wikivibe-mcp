@@ -35,12 +35,17 @@ def get_article(endpoint, url, limit):
     }).encode(), headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream"})
     with http.open(request, timeout=15) as response:
         reply = json.load(response)
-    result = reply.get("result", {})
-    data = result.get("structuredContent", {})
-    if result.get("isError") or not data.get("found"):
+    result = reply.get("result") if isinstance(reply, dict) else None
+    if not isinstance(result, dict) or reply.get("error") or result.get("isError"):
+        raise ValueError("Не удалось прочитать ответ get_article")
+    data = result.get("structuredContent")
+    if not isinstance(data, dict) or data.get("found") is not True:
         raise ValueError("get_article не вернул статью")
-    article = data["article"]
-    if not isinstance(article["truncated"], bool) or not article["body"].strip():
+    article = data.get("article")
+    if not isinstance(article, dict) or article.get("canonicalUrl") != url:
+        raise ValueError("Не подтверждён запрошенный канонический адрес статьи")
+    if (not isinstance(article.get("truncated"), bool) or not isinstance(article.get("body"), str)
+            or not article["body"].strip()):
         raise ValueError("Не удалось определить полноту текста")
     print(f'maxChars={limit}: {len(article["body"])} символов, truncated={article["truncated"]}', file=sys.stderr)
     return article
@@ -70,7 +75,7 @@ def original(article, host):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("url", help="Публичная HTTPS-ссылка на статью WikiVibe")
+    parser.add_argument("url", help="Точная каноническая HTTPS-ссылка на статью WikiVibe")
     url = parser.parse_args().url
     parsed = urlsplit(url)
     if parsed.scheme != "https" or parsed.netloc not in {"wikivibe.ru", "wikivibe.dev"}:
@@ -85,12 +90,10 @@ def main():
         try:
             # Повтор возвращает начало заново, а не следующую страницу.
             retry = get_article(endpoint, url, 20000)
-            if not article.get("updated") or not retry.get("updated"):
+            if not isinstance(article.get("updated"), str) or not article["updated"].strip():
                 raise ValueError("Без updated нельзя подтвердить редакцию статьи")
-            if retry["updated"] != article["updated"]:
-                raise ValueError("Между запросами изменилась редакция статьи (updated)")
-            if retry.get("canonicalUrl") != article.get("canonicalUrl"):
-                raise ValueError("Между запросами изменился или пропал canonicalUrl статьи")
+            if retry.get("updated") != article["updated"]:
+                raise ValueError("Между запросами изменилась или пропала редакция статьи (updated)")
             article = retry
             body = article["body"]
             if article["truncated"]:
