@@ -83,10 +83,10 @@ For listing, verification or integration questions: vbfbk2010@gmail.com
 
 ## Разработка и контракты WikiVibe
 
-[Правила для разработчиков и ИИ](AGENTS.md) · [Контракт проекта](specs/README.md) · [Общий порядок работы WikiVibe](https://github.com/wikivibe-dev/.github/blob/main/CONTRIBUTING.md)
+[Контракт проекта](specs/README.md)
 
 Проверяйте валидность server.json и согласованность примеров с описанием. Для правок метаданных токен сервера не нужен.
 
 ## Участие в разработке
 
-[Правила веток, Pull Request и ревью](CONTRIBUTING.md#pull-request-и-ревью).
+[Подготовка PR и ревью](https://github.com/wikivibe-dev/.github/blob/main/CONTRIBUTING.md#pull-request-и-ревью) · [Как участвовать без доступа к Flow](https://github.com/wikivibe-dev/.github/blob/main/CONTRIBUTING.md#если-доступ-есть-только-к-этому-репозиторию)
