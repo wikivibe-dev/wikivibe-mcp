@@ -6,10 +6,10 @@ The server gives AI assistants and agentic IDEs structured access to public Wiki
 
 ## Remote MCP endpoint
 
-- Website: https://wikivibe.ru
-- MCP endpoint: https://wikivibe.ru/mcp/
-- Server metadata: https://wikivibe.ru/server.json
-- Well-known discovery: https://wikivibe.ru/.well-known/mcp.json
+- Website: https://wikivibe.dev
+- MCP endpoint: https://wikivibe.dev/mcp/
+- Server metadata: https://wikivibe.dev/server.json
+- Well-known discovery: https://wikivibe.dev/.well-known/mcp.json
 - Transport: Streamable HTTP
 - Access: public read-only
 
@@ -32,7 +32,7 @@ For clients that support remote Streamable HTTP MCP servers, use:
 {
   "mcpServers": {
     "wikivibe": {
-      "url": "https://wikivibe.ru/mcp/"
+      "url": "https://wikivibe.dev/mcp/"
     }
   }
 }
@@ -45,7 +45,7 @@ For clients that need a local proxy, use `mcp-remote`:
   "mcpServers": {
     "wikivibe": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://wikivibe.ru/mcp/"]
+      "args": ["-y", "mcp-remote", "https://wikivibe.dev/mcp/"]
     }
   }
 }
