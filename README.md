@@ -83,7 +83,7 @@ For listing, verification or integration questions: vbfbk2010@gmail.com
 
 ## Разработка и контракты WikiVibe
 
-[Контракт проекта](specs/README.md)
+Здесь меняются [метаданные MCP](server.json). Удалённый сервис выпускается отдельно.
 
 Проверяйте валидность server.json и согласованность примеров с описанием. Для правок метаданных токен сервера не нужен.
 
